@@ -1,0 +1,27 @@
+name: Test self-hosted runner
+
+on:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: [self-hosted, Linux, X64]
+    steps:
+      - name: Print runner context
+        run: |
+          echo "RUNNER_NAME=$RUNNER_NAME"
+          echo "RUNNER_OS=$RUNNER_OS"
+          echo "RUNNER_ARCH=$RUNNER_ARCH"
+          hostname
+          uname -a
+          whoami
+          id
+          pwd
+          df -h
+
+      - name: Check tools you installed
+        run: |
+          terraform -version
+          terragrunt --version || true
+          jq --version
+          python3 --version
